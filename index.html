@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco-Pack | Financial Presentation</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="apple-nav">
+        <div class="nav-content">
+            <span class="brand"><i class="fa-solid fa-leaf"></i> Eco-Pack</span>
+            <div class="progress-wrapper">
+                <div class="progress-bar" id="progress"></div>
+            </div>
+            <span class="version">Finanzas v3.0</span>
+        </div>
+    </nav>
+
+    <main id="app">
+
+        <section class="slide active" id="s1">
+            <div class="hero-container">
+                <div class="badge-pill">Proyecto Final</div>
+                <h1 class="hero-title">Inversión Sostenible</h1>
+                <p class="hero-desc">Análisis financiero para la exportación de empaques biodegradables a Francia.</p>
+                <button class="ios-btn primary" onclick="nextSlide()">Comenzar Presentación</button>
+            </div>
+            <div class="hero-image-placeholder">
+                <div class="circle-abstract c1"></div>
+                <div class="circle-abstract c2"></div>
+            </div>
+        </section>
+
+        <section class="slide" id="s2">
+            <div class="content-wrapper">
+                <div class="text-side">
+                    <h2>01. Definición de Variables</h2>
+                    <p class="explanation">
+                        Antes de calcular, establecemos los cimientos. Necesitamos saber cuánto dinero requerimos (Inversión), cuánto nos costará el dinero prestado (Tasa Banco) y cómo afectará la economía externa (Inflación).
+                    </p>
+                    <ul class="key-points">
+                        <li><strong>Objetivo:</strong> Determinar la viabilidad inicial.</li>
+                        <li><strong>Estrategia:</strong> Apalancamiento financiero (usar dinero del banco).</li>
+                    </ul>
+                </div>
+                <div class="visual-side">
+                    <div class="bento-grid">
+                        <div class="bento-card">
+                            <div class="icon-circle blue"><i class="fa-solid fa-wallet"></i></div>
+                            <h3>$50.000.000</h3>
+                            <p>Inversión Total (CAPEX)</p>
+                        </div>
+                        <div class="bento-card">
+                            <div class="icon-circle green"><i class="fa-solid fa-building-columns"></i></div>
+                            <h3>$40.000.000</h3>
+                            <p>Préstamo Bancario</p>
+                        </div>
+                        <div class="bento-card">
+                            <div class="icon-circle orange"><i class="fa-solid fa-percent"></i></div>
+                            <h3>2.0% M.V.</h3>
+                            <p>Tasa de Interés</p>
+                        </div>
+                        <div class="bento-card">
+                            <div class="icon-circle purple"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                            <h3>0.5% M.V.</h3>
+                            <p>Inflación Estimada</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" id="s3">
+            <div class="content-wrapper">
+                <div class="text-side">
+                    <h2>02. Cálculo de la Cuota</h2>
+                    <p class="explanation">
+                        Utilizamos la fórmula de <strong>Anualidad Vencida</strong> para determinar el flujo de caja negativo fijo.
+                    </p>
+                    <p class="explanation-detail">
+                        Esta fórmula distribuye el capital ($40M) y los intereses a lo largo de 12 meses, asegurando que paguemos exactamente lo mismo cada mes.
+                    </p>
+                </div>
+                <div class="visual-side">
+                    <div class="formula-card">
+                        <div class="math-display">
+                            <span class="var">A</span> = <span class="var">Vp</span> · 
+                            <div class="fraction">
+                                <span class="num">(1 + <span class="var">i</span>)<sup>n</sup> · <span class="var">i</span></span>
+                                <span class="den">(1 + <span class="var">i</span>)<sup>n</sup> − 1</span>
+                            </div>
+                        </div>
+                        <div class="action-area">
+                            <button class="ios-btn secondary" onclick="calculate('cuota')">Calcular Cuota</button>
+                        </div>
+                        <div id="res-cuota" class="result-area hidden">
+                            <span class="label">Pago Mensual Fijo</span>
+                            <span class="value">$3.782.250</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" id="s4">
+            <div class="table-layout">
+                <div class="table-header">
+                    <h2>03. Tabla de Amortización</h2>
+                    <p>Desglose mes a mes del pago de la deuda.</p>
+                </div>
+                
+                <div class="ios-table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Mes</th>
+                                <th>Saldo Inicial</th>
+                                <th>Interés (2%)</th>
+                                <th>Cuota Fija</th>
+                                <th>Abono Capital</th>
+                                <th>Saldo Final</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body">
+                            </tbody>
+                    </table>
+                </div>
+
+                <div class="note-box">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <strong>Nota Técnica:</strong> En el mes 12 se realiza un micro-ajuste automático en la cuota (aprox. $1.795 COP) para corregir el desfase de decimales y garantizar que el saldo final sea exactamente $0.
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" id="s5">
+            <div class="content-wrapper">
+                <div class="text-side">
+                    <h2>04. Proyección de Ahorro</h2>
+                    <p class="explanation">
+                        Aplicamos la fórmula de <strong>Valor Futuro de una Anualidad</strong>.
+                    </p>
+                    <p class="explanation-detail">
+                        Suponiendo que la empresa ahorra $1.000.000 mensual de sus utilidades en un fondo que renta al 1%, usamos esta fórmula para saber cuánto capital tendremos acumulado al final del año gracias al <strong>Interés Compuesto</strong>.
+                    </p>
+                </div>
+                <div class="visual-side">
+                    <div class="formula-card">
+                        <div class="math-display">
+                            <span class="var">Vf</span> = <span class="var">A</span> · 
+                            <div class="bracket">[</div>
+                            <div class="fraction">
+                                <span class="num">(1 + <span class="var">i</span>)<sup>n</sup> − 1</span>
+                                <span class="den"><span class="var">i</span></span>
+                            </div>
+                            <div class="bracket">]</div>
+                        </div>
+                        <div class="action-area">
+                            <button class="ios-btn secondary" onclick="calculate('ahorro')">Proyectar Ahorro</button>
+                        </div>
+                        <div id="res-ahorro" class="result-area hidden">
+                            <span class="label">Capital Acumulado Año 1</span>
+                            <span class="value">$12.682.500</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" id="s6">
+            <div class="content-wrapper">
+                <div class="text-side">
+                    <h2>05. Tasa de interés real.</h2>
+                    <p class="explanation">
+                        No basta con saber cuánto ganamos, debemos saber cuánto vale ese dinero realmente.
+                    </p>
+                    <p class="explanation-detail">
+                        Esta fórmula "deflacta" nuestra rentabilidad. Toma la tasa de interés nominal y le resta el efecto de la inflación (0.5%) para revelarnos el aumento verdadero de nuestro <strong>Poder Adquisitivo</strong>.
+                    </p>
+                </div>
+                <div class="visual-side">
+                    <div class="formula-card">
+                        <div class="math-display">
+                            <span class="var">I<sub>R</sub></span> = 
+                            <div class="fraction">
+                                <span class="num">(1 + <span class="var">i</span>)</span>
+                                <span class="den">(1 + <span class="var">r</span>)</span>
+                            </div>
+                            − 1
+                        </div>
+                        <div class="action-area">
+                            <button class="ios-btn secondary" onclick="calculate('real')">Calcular Tasa Real</button>
+                        </div>
+                        <div id="res-real" class="result-area hidden">
+                            <span class="label">Rentabilidad Real Mensual</span>
+                            <span class="value">1.49%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" id="s7">
+            <div class="summary-container">
+                <h2>Veredicto Financiero</h2>
+                <div class="cards-row">
+                    <div class="summary-card">
+                        <div class="card-icon blue"><i class="fa-solid fa-chart-line"></i></div>
+                        <div class="card-data">29.22%</div>
+                        <div class="card-title">Rentabilidad Anual (ROI)</div>
+                        <p class="card-desc">Superior a cualquier CDT del mercado actual.</p>
+                    </div>
+                    <div class="summary-card">
+                        <div class="card-icon green"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                        <div class="card-data">8.2 Meses</div>
+                        <div class="card-title">Payback (Recuperación)</div>
+                        <p class="card-desc">Retorno de los $10M propios en tiempo récord.</p>
+                    </div>
+                </div>
+                <div class="final-badge">
+                    <i class="fa-solid fa-check"></i> Proyecto Aprobado
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <div class="nav-controls">
+        <button class="nav-arrow" onclick="prevSlide()"><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="nav-arrow" onclick="nextSlide()"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
